@@ -136,6 +136,44 @@ Preview the built distribution locally:
 npm run preview
 ```
 
+### Automated Testing
+Run the Vitest unit, component, and routing test suite:
+```bash
+npm test
+```
+
+---
+
+## 🌐 GitHub Pages Hosting & Deployment
+
+Lifeline is configured for automated deployment to **GitHub Pages** using GitHub Actions.
+
+- **Hosting Platform**: GitHub Pages (Static Hosting)
+- **Deployment URL**: [https://sadhana729.github.io/LifeLine/](https://sadhana729.github.io/LifeLine/)
+- **Repository Base Path**: `/LifeLine/`
+- **Routing Strategy**: `HashRouter` (`/#/learn`, `/#/quiz`, etc.) ensures reliable static routing and prevents 404 errors on page refresh or direct navigation on GitHub Pages. An additional `404.html` SPA fallback is automatically generated during `npm run build`.
+
+### How Automatic Deployments Work
+1. Pushing commits to the `main` branch triggers the GitHub Actions workflow defined in `.github/workflows/deploy.yml`.
+2. The workflow performs a clean dependency installation (`npm ci`), runs the test suite (`npm test`), compiles the production bundle (`npm run build`), packages the `/dist` directory, and deploys it to the official `github-pages` environment.
+
+### How to Manually Trigger a Deployment
+1. Go to your GitHub repository: `https://github.com/sadhana729/LifeLine`.
+2. Click on the **Actions** tab.
+3. Select **Deploy Lifeline to GitHub Pages** in the left sidebar.
+4. Click **Run workflow**, choose the `main` branch, and click **Run workflow**.
+
+### GitHub Repository Settings Setup
+To enable deployment from GitHub Actions:
+1. Open **Settings** in the GitHub repository.
+2. Select **Pages** under the "Code and automation" section.
+3. Under **Build and deployment** → **Source**, select **GitHub Actions**.
+
+### Troubleshooting GitHub Actions Deployments
+- **404 on Direct Page Refresh**: The project uses `HashRouter` combined with a built `404.html` copy, ensuring all direct URLs like `https://sadhana729.github.io/LifeLine/#/missions` resolve correctly without requiring server-side URL rewrites.
+- **Workflow Permissions**: Ensure GitHub Pages has write permissions by verifying that workflow permissions in repository settings allow GitHub Actions to read repository contents and publish Pages.
+- **Node.js Compatibility**: The workflow runs on Node.js 20 LTS for reproducible, stable builds.
+
 ---
 
 ## 📚 Verified Sources & Statutory References
