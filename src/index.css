@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Reduced motion preference support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom interactive styling tokens */
+.btn-primary {
+  @apply inline-flex items-center justify-center font-medium px-5 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-white shadow-sm hover:shadow transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primaryTeal focus:ring-offset-2;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center font-medium px-5 py-2.5 rounded-xl bg-white hover:bg-softMint text-forest border border-borderLight shadow-sm transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primaryTeal focus:ring-offset-2;
+}
+
+.card-hover {
+  @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-md;
+}
